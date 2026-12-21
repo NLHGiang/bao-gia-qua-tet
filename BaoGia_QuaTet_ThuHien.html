@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Báo giá quà Tết 2027 - Thu Hiền</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red: #9e1b1b;
+    --red-dark: #6e0f12;
+    --red-soft: #c8382f;
+    --gold: #c9a24a;
+    --gold-light: #ead9a6;
+    --cream: #fbf6ec;
+    --paper: #ffffff;
+    --ink: #2b211c;
+    --muted: #75685e;
+    --line: #eadfcb;
+    --serif: "Nunito", "Segoe UI", Arial, sans-serif;
+    --sans: "Nunito", "Segoe UI", Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: var(--sans);
+    color: var(--ink);
+    background-color: var(--cream);
+    background-image:
+      radial-gradient(circle at 20px 20px, rgba(201,162,74,.10) 2px, transparent 2.5px),
+      radial-gradient(circle at 60px 60px, rgba(158,27,27,.05) 2px, transparent 2.5px);
+    background-size: 80px 80px;
+    line-height: 1.55;
+  }
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+  /* Bìa */
+  .cover {
+    position: relative;
+    background: linear-gradient(135deg, var(--red-dark) 0%, var(--red) 55%, var(--red-soft) 100%);
+    color: #fff;
+    padding: 72px 0 64px;
+    overflow: hidden;
+    border-bottom: 6px solid var(--gold);
+  }
+  .cover::before, .cover::after {
+    content: "";
+    position: absolute;
+    border: 2px solid rgba(234,217,166,.25);
+    border-radius: 50%;
+  }
+  .cover::before { width: 420px; height: 420px; right: -120px; top: -160px; }
+  .cover::after { width: 260px; height: 260px; left: -90px; bottom: -130px; }
+  .cover .brand {
+    display: inline-block;
+    font-size: 13px;
+    letter-spacing: .32em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    border: 1px solid rgba(234,217,166,.5);
+    padding: 6px 16px;
+    border-radius: 999px;
+  }
+  .cover h1 {
+    font-family: var(--serif);
+    font-size: clamp(36px, 6vw, 64px);
+    line-height: 1.1;
+    margin: 22px 0 10px;
+    font-weight: 800;
+  }
+  .cover h1 span { color: var(--gold-light); }
+  .cover p.lead { font-size: 17px; max-width: 620px; margin: 0; color: #f6e9e2; }
+  .cover .meta {
+    display: flex; flex-wrap: wrap; gap: 28px;
+    margin-top: 34px; font-size: 14px; color: #f3dcd4;
+  }
+  .cover .meta b { display: block; font-size: 22px; color: #fff; font-weight: 700; }
+
+  /* Tiêu đề mục */
+  section { padding: 48px 0 8px; }
+  .section-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 22px; }
+  .section-head h2 {
+    font-family: var(--serif);
+    font-size: 30px;
+    font-weight: 900;
+    margin: 0;
+    color: var(--red-dark);
+  }
+  .section-head .range {
+    font-size: 14px; color: var(--muted);
+    border-left: 3px solid var(--gold);
+    padding-left: 10px;
+  }
+  .eyebrow { font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-bottom: 4px; }
+
+  /* Bảng tóm tắt */
+  .summary {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 6px 24px rgba(110,15,18,.06);
+  }
+  .summary table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  .summary th {
+    background: var(--red);
+    color: #fff;
+    text-align: left;
+    font-weight: 600;
+    padding: 12px 16px;
+    font-size: 13px;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+  }
+  .summary td { padding: 11px 16px; border-top: 1px solid var(--line); }
+  .summary tr.tier-row td {
+    background: #f7eedc;
+    font-weight: 700;
+    color: var(--red-dark);
+    font-size: 13px;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+  }
+  .summary tbody tr:not(.tier-row):hover td { background: #fdf8ef; }
+  .summary a { color: inherit; text-decoration: none; }
+  .summary a:hover { color: var(--red); text-decoration: underline; }
+  .summary .c-no { width: 56px; }
+  .summary .c-code { width: 150px; }
+  .summary td.c-no { color: var(--muted); }
+  .summary td.c-code { font-weight: 600; color: var(--red); font-variant-numeric: tabular-nums; }
+  .summary .c-price { width: 150px; text-align: right; font-weight: 700; white-space: nowrap; }
+  .summary th.c-price { text-align: right; }
+
+  /* Lưới sản phẩm */
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .card {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    overflow: hidden;
+    display: flex; flex-direction: column;
+    box-shadow: 0 6px 22px rgba(110,15,18,.06);
+    transition: transform .2s ease, box-shadow .2s ease;
+    scroll-margin-top: 20px;
+  }
+  .card:hover { transform: translateY(-3px); box-shadow: 0 12px 32px rgba(110,15,18,.12); }
+  .card:target { outline: 3px solid var(--gold); outline-offset: 2px; }
+  .media { position: relative; background: #f3ece0; aspect-ratio: 4 / 4; overflow: hidden; cursor: zoom-in; }
+  .media img.main { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .35s ease; }
+  .card:hover .media img.main { transform: scale(1.03); }
+  .badge-code {
+    position: absolute; top: 14px; left: 14px;
+    background: var(--red); color: #fff;
+    font-weight: 700; font-size: 13px; letter-spacing: .05em;
+    padding: 6px 12px; border-radius: 6px;
+    border: 1px solid var(--gold);
+    box-shadow: 0 2px 8px rgba(0,0,0,.18);
+  }
+  .badge-count {
+    position: absolute; bottom: 12px; right: 12px;
+    background: rgba(43,33,28,.7); color: #fff;
+    font-size: 12px; padding: 3px 9px; border-radius: 999px;
+  }
+  .thumbs { display: flex; gap: 6px; padding: 10px 14px 0; overflow-x: auto; }
+  .thumbs img {
+    width: 52px; height: 52px; object-fit: cover; border-radius: 6px;
+    border: 2px solid transparent; cursor: pointer; opacity: .7; flex: none;
+    background: #f3ece0;
+  }
+  .thumbs img.active, .thumbs img:hover { border-color: var(--gold); opacity: 1; }
+  .body { padding: 16px 18px 18px; display: flex; flex-direction: column; flex: 1; }
+  .tags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+  .tag {
+    font-size: 11px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase;
+    padding: 3px 8px; border-radius: 4px;
+    background: #f7eedc; color: #8a6a1e;
+  }
+  .tag.no-alcohol { background: #e8f3ea; color: #2f6b3c; }
+  .tag.alcohol { background: #fbe7e4; color: var(--red); }
+  .card h3 { font-family: var(--serif); font-size: 21px; font-weight: 800; margin: 0 0 6px; color: var(--ink); line-height: 1.25; }
+  .desc { font-size: 14px; color: var(--muted); margin: 0 0 12px; }
+  .items-title { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; color: var(--red); margin: 4px 0 6px; }
+  .items { list-style: none; margin: 0 0 16px; padding: 0; font-size: 14px; }
+  .items li { padding: 4px 0 4px 18px; position: relative; border-bottom: 1px dashed var(--line); }
+  .items li:last-child { border-bottom: 0; }
+  .items li::before {
+    content: ""; position: absolute; left: 2px; top: 12px;
+    width: 7px; height: 7px; background: var(--gold); transform: rotate(45deg);
+  }
+  .price-row {
+    margin-top: auto;
+    display: flex; align-items: baseline; justify-content: space-between;
+    padding-top: 12px; border-top: 2px solid var(--gold-light);
+  }
+  .price-row .lbl { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
+  .price { font-family: var(--serif); font-size: 26px; font-weight: 800; color: var(--red); }
+
+  /* Chân trang */
+  footer {
+    margin-top: 56px;
+    background: var(--red-dark);
+    color: #f3dcd4;
+    padding: 44px 0 36px;
+    border-top: 6px solid var(--gold);
+    font-size: 14px;
+  }
+  footer .cols { display: grid; grid-template-columns: 1fr 1.3fr; gap: 40px; }
+  footer h4 { font-family: var(--serif); color: #fff; font-size: 24px; margin: 0 0 12px; }
+  footer h5 { color: var(--gold-light); font-size: 13px; letter-spacing: .14em; text-transform: uppercase; margin: 0 0 12px; }
+  footer ul { margin: 0; padding-left: 18px; }
+  footer li { margin-bottom: 6px; }
+  footer .contact div { margin-bottom: 6px; }
+  footer .contact span { display: inline-block; min-width: 90px; color: var(--gold-light); }
+  footer .blank { border-bottom: 1px dotted rgba(234,217,166,.6); display: inline-block; min-width: 220px; }
+  footer .copy { margin-top: 30px; font-size: 12px; color: rgba(243,220,212,.6); text-align: center; }
+
+  /* Lightbox */
+  .lightbox {
+    position: fixed; inset: 0; background: rgba(20,10,8,.92);
+    display: none; align-items: center; justify-content: center; z-index: 100;
+    padding: 30px;
+  }
+  .lightbox.open { display: flex; }
+  .lightbox img { max-width: 100%; max-height: 86vh; border-radius: 8px; box-shadow: 0 10px 40px rgba(0,0,0,.5); }
+  .lightbox .cap { position: absolute; bottom: 18px; left: 0; right: 0; text-align: center; color: #fff; font-size: 14px; }
+  .lb-btn {
+    position: absolute; background: rgba(255,255,255,.12); color: #fff; border: 0;
+    width: 48px; height: 48px; border-radius: 50%; font-size: 24px; cursor: pointer;
+  }
+  .lb-btn:hover { background: rgba(255,255,255,.25); }
+  .lb-close { top: 18px; right: 18px; }
+  .lb-prev { left: 18px; top: 50%; transform: translateY(-50%); }
+  .lb-next { right: 18px; top: 50%; transform: translateY(-50%); }
+
+  @media (max-width: 980px) {
+    .grid { grid-template-columns: repeat(2, 1fr); }
+    footer .cols { grid-template-columns: 1fr; gap: 28px; }
+  }
+  @media (max-width: 620px) {
+    .wrap { padding: 0 16px; }
+    .grid { grid-template-columns: 1fr; }
+    .cover { padding: 52px 0 44px; }
+    .summary .c-no { display: none; }
+    .summary .c-code { width: auto; }
+    .summary td, .summary th { padding: 10px; }
+  }
+
+  @media print {
+    @page { size: A4; margin: 12mm; }
+    body { background: #fff; font-size: 12px; }
+    .wrap { max-width: none; padding: 0; }
+    .cover { padding: 36px 24px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .summary th, .summary tr.tier-row td, .badge-code, .tag, footer, .price-row {
+      -webkit-print-color-adjust: exact; print-color-adjust: exact;
+    }
+    .summary-section { page-break-after: always; }
+    .tier { page-break-before: always; }
+    .tier:first-of-type { page-break-before: auto; }
+    .grid { grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .card { break-inside: avoid; page-break-inside: avoid; box-shadow: none; }
+    .card:hover { transform: none; }
+    .thumbs, .badge-count, .lightbox { display: none !important; }
+    .card h3 { font-size: 16px; }
+    .items { font-size: 12px; }
+    .price { font-size: 20px; }
+    footer { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<header class="cover">
+  <div class="wrap">
+    <div class="brand">Thu Hiền</div>
+    <h1>Báo giá quà Tết <span>2027</span></h1>
+    <p class="lead">Danh mục set quà Tết sắp xếp theo giá từ thấp đến cao. Mỗi sản phẩm có mã riêng, khi đặt hàng chỉ cần báo mã và số lượng.</p>
+    <div class="meta">
+      <div><b id="m-count">21</b>mẫu quà</div>
+      <div><b id="m-range">300k – 800k</b>khoảng giá</div>
+      <div><b>3</b>phân khúc</div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="summary-section">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">Tổng hợp</div>
+        <h2>Bảng giá tóm tắt</h2>
+      </div>
+      <div class="range">Bấm vào tên sản phẩm để xem ảnh và thành phần</div>
+    </div>
+    <div class="summary">
+      <table>
+        <thead>
+          <tr><th class="c-no">STT</th><th class="c-code">Mã SP</th><th>Tên sản phẩm</th><th class="c-price">Đơn giá</th></tr>
+        </thead>
+        <tbody id="summary-body"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <div id="tiers"></div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div class="contact">
+        <h4>Thu Hiền</h4>
+        <div><span>Hotline:</span> <i class="blank"></i></div>
+        <div><span>Zalo:</span> <i class="blank"></i></div>
+        <div><span>Địa chỉ:</span> <i class="blank"></i></div>
+      </div>
+      <div>
+        <h5>Ghi chú</h5>
+        <ul>
+          <li>Giá trên là giá bán lẻ cho 1 set, đơn vị VNĐ.</li>
+          <li>Đặt số lượng lớn vui lòng liên hệ để có giá sỉ.</li>
+          <li>Giá có thể thay đổi theo số lượng và thời điểm đặt hàng.</li>
+          <li>Ảnh mang tính minh hoạ. Một số món có thể được thay bằng sản phẩm tương đương khi hết hàng.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="copy">Báo giá quà Tết 2027 – Thu Hiền</div>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" aria-hidden="true">
+  <button class="lb-btn lb-close" data-act="close" aria-label="Đóng">&times;</button>
+  <button class="lb-btn lb-prev" data-act="prev" aria-label="Ảnh trước">&#8249;</button>
+  <img id="lb-img" alt="">
+  <button class="lb-btn lb-next" data-act="next" aria-label="Ảnh sau">&#8250;</button>
+  <div class="cap" id="lb-cap"></div>
+</div>
+
+<script>
+  const Z = (ts, hash) => `${ts}_1843471945586881086_9141647690161102198_${hash}.jpg`;
+
+  const PRODUCTS = [
+    {
+      code: "TH-01", name: "Set Mix 5 Món", price: 300000, folder: "set mix",
+      images: ["screenshot_1797857573.png"],
+      desc: "",
+      items: ["Bánh quy Aurora Premium", "Bánh quy Aurora Cream", "Nho khô Raisins", "Trà Heirloom", "Chocolate Alisa 3 vị"]
+    },
+    {
+      code: "TH-02", name: "Hộp Đỏ", price: 325000, folder: "hop do",
+      images: [Z(1797853058801,"1f697f8c9cb48a2562771609dc34f721"), Z(1797853058986,"60a9076ecc4c2599056eaf460a24ef82"), Z(1797853059151,"982cf2adc0936de7716eb6074246b1da"), Z(1797853059310,"12954e68f624115a4be9807a7e8cfb39")],
+      desc: "Mẫu này chỉ có 800 set. Đang nhận đơn cho khu công nghiệp, giá tốt khi ghép đơn số lượng lớn (có bản mini).",
+      items: ["Nho khô Raisins", "Ốc quế socola Reloris", "Bánh sữa chua Yogurt", "Cà phê 3in1 LuxCafe", "Bánh phủ socola Rolls"]
+    },
+    {
+      code: "TH-03", name: "Set Hộp Tết", price: 340000, folder: "set 1",
+      images: ["set 1.png"], noAlcohol: true,
+      desc: "",
+      items: ["Bánh Perolas", "Kẹo xoài La Douceur", "Trà Heirloom", "Nho khô Raisins", "Socola tim"]
+    },
+    {
+      code: "TH-04", name: "Set Hộp Kèm Túi", price: 350000, folder: "set 350",
+      images: ["set 350.png"],
+      desc: "Hộp có kèm túi xách, tiện mang đi biếu.",
+      items: ["Bánh Butter Cookies", "Bánh quy Morris", "Cà phê Mallorie", "Trà L'amour", "Socola Jinkeli"]
+    },
+    {
+      code: "TH-05", name: "Xách Mica Vàng Đỏ HPNY", price: 350000, folder: "set vang do",
+      images: ["set vang do.png"],
+      desc: "Túi xách mica in chữ HPNY.",
+      items: ["Trà L'amour", "Bánh Butter Cookies", "Táo đỏ", "Chocolate Alisha"]
+    },
+    {
+      code: "MG0035", name: "Set Hộp Thổ Cẩm + Túi Xách", price: 380000, folder: "MG0035",
+      images: ["set chu nhat do.png"],
+      desc: "",
+      items: ["Nho khô mix", "Trà hoa vàng túi lọc", "Hạt macca nứt vỏ", "Hạt điều rang muối", "Táo đỏ sấy khô", "Xoài sấy dẻo"]
+    },
+    {
+      code: "TRG509020", name: "Set 6 Hũ Hạt & Trái Cây Sấy", price: 380000, folder: "TRG509020",
+      images: ["TRG509020.png"],
+      desc: "6 hũ, mỗi hũ 380ml.",
+      items: ["Xoài sấy dẻo 130g", "Nho khô mix 180g", "Điều rang muối 150g", "Macca nứt vỏ 170g", "Táo đỏ sấy khô 120g", "Hạnh nhân rang bơ 150g"]
+    },
+    {
+      code: "TRG806020", name: "Set Hạt & Trái Cây Sấy", price: 400000, folder: "TRG 806020",
+      images: ["TRG 806020.png"],
+      desc: "",
+      items: ["Táo đỏ 120g", "Nho khô mix 180g", "Xoài sấy dẻo 130g", "Hạt macca nứt vỏ 170g", "Hạt điều rang muối 150g", "Nấm sấy giòn 70g"]
+    },
+    {
+      code: "TH-06", name: "Giỏ Mây Sắc Đỏ", price: 480000, folder: "gio may",
+      images: [Z(1797842588605,"4de3e2b1d809a825d76b637928529e44"), Z(1797842589127,"2bbb66a0d22e64e8e4630b0fc4029c93"), Z(1797842589575,"7fea4585fce098f8696ed03de3cbf739"), Z(1797842589999,"f388919e4562a11499d443411f8127f9"), Z(1797842590420,"256d0b0f597b707193b1421ba80a2617")],
+      desc: "Giỏ mây tông đỏ truyền thống.",
+      items: ["Bánh Chateau", "Trà Heirloom", "Socola Ailisha", "Táo đỏ TM"]
+    },
+    {
+      code: "TH-07", name: "Hộp Xuân Xinh", price: 510000, folder: "Xuan xinh",
+      images: ["xuan xinh.png"],
+      desc: "",
+      items: ["Bánh kẹo", "Hạt", "Trà", "Socola"]
+    },
+    {
+      code: "MG053", name: "Giỏ Mây Tre Tết Việt", price: 530000, folder: "MG053",
+      images: [Z(1797842381021,"57284c75dadeb440653e13b38b62c53f"), Z(1797842381356,"0fea25e255b395b475f6d24146111457"), Z(1797842381633,"b5ecc17e7a38e2ae020ff1b332ce7ef0"), Z(1797842381913,"7bec07f8cd10b79f44f012bfc927e581"), Z(1797842382198,"08f14fedbcd56c15762ea99453dffa8e"), Z(1797842382441,"92da925424228438b01f870f2f1814f5")],
+      desc: "Giỏ mây tre đan.",
+      items: ["Trà Heirloom Tea", "Kẹo trái cây hỗn hợp Rinda", "Táo đỏ sấy khô", "Bánh quy Titaz Gold", "Kẹo socola sữa Picas"]
+    },
+    {
+      code: "TH-08", name: "Hộp Tân Xuân", price: 590000, folder: "hop tan xuan",
+      images: ["hop tan xuan.png"], noAlcohol: true,
+      desc: "",
+      items: ["Bánh Pineapple", "Nho Sandra", "Socola Ailisha", "Hộp kẹo dừa", "Hạt điều Lumera", "Lily Nuts", "Xoài sấy Aurora"]
+    },
+    {
+      code: "TH-09", name: "Set Tiểu Thư", price: 590000, folder: "set 2",
+      images: ["set 2.png"], noAlcohol: true,
+      desc: "",
+      items: ["Kẹo socola Mira", "Trà L'amour", "Táo đỏ TM Nuts", "Hạt điều TM Nuts", "Cà phê Mallorie"]
+    },
+    {
+      code: "TH-10", name: "Vali Chữ Nhật", price: 600000, folder: "vali chu nhat",
+      images: [Z(1797842608219,"043d40928614a73e3832805d60588f9a"), Z(1797842608782,"79711e733ea104c6bc172cd6597e28c5"), Z(1797842609244,"e75245e0d01be6681fd63b3ba001d67d"), Z(1797842609659,"0d2b20018c76bf583b3a7012824f4cb6"), Z(1797842610060,"d3a3bb535cb86794a287a0c53c9fd559")],
+      desc: "Có đủ hạt, bánh và trà.",
+      items: ["Trà Heirloom", "Socola Avena", "Táo đỏ TM", "Hạt điều TM", "Trà Banli"]
+    },
+    {
+      code: "TH-11", name: "Vali Mây Tre Đỏ", price: 600000, folder: "vali do",
+      images: [Z(1797852927822,"9d8828a2572a67754b1c46623615c0d8"), Z(1797852927953,"d71924018d356c90fc8ef91c27fe0eda"), Z(1797852928072,"b065bd3535d915dcc63ce172590313b2"), Z(1797852928167,"b109c19be58f01f5aa7a52acf25f6f4a")],
+      noAlcohol: true,
+      desc: "Mẫu vali mây tre đan mới. Chủ yếu là hạt, đi kèm trà sen.",
+      items: ["Trà sen hộp giấy", "Hũ táo đỏ Tân Cương", "Hũ hạnh nhân rang bơ", "Hũ hạt điều rang muối", "Kẹo dẻo hộp thiếc", "Cà phê Breva"]
+    },
+    {
+      code: "TH-12", name: "Vali Mica", price: 620000, folder: "vali mica",
+      images: [Z(1797842498168,"d9b9861e15ca7b441b5f630eb7970de2"), Z(1797842498597,"07e03b5d9b49495fa2961d277a974ebc"), Z(1797842498959,"b2d02e3519d72be52566e137a0ab3aff"), Z(1797842499317,"7eb9f12a9c24cd9e3c4aaa249f0beff9")],
+      alcohol: true,
+      desc: "Vali mica trong suốt, mẫu năm nào cũng bán chạy.",
+      items: ["Rượu H", "Kẹo Ceciline", "Bánh Pamela", "Nho khô D'or", "Cà phê Mallorie", "Trà L'amour"]
+    },
+    {
+      code: "TH-13", name: "Giỏ Mây Tre Đan Tròn", price: 640000, folder: "may tre dan tron",
+      images: [Z(1797842626219,"fd8f365ae0122dbfe9e6a85f09d7e4fe"), Z(1797842626758,"6d6248eb764263ece4ae892b54879055"), Z(1797842627240,"1ffc8723da064a087199a97db8140d30"), Z(1797842627683,"df7a3c28d5625fcb01619da0eb137376"), Z(1797842628213,"4c2c375c18fefbae22788adc2c9baabb")],
+      desc: "",
+      items: ["Bánh Melisha", "Mứt dừa Candied", "Táo đỏ TM", "Hạt điều TM", "Trà Banli"]
+    },
+    {
+      code: "TH-14", name: "Set Quà 8 Món", price: 680000, folder: "set 3",
+      images: ["set 3.png"],
+      desc: "Hộp đẹp, 8 món ăn được hết, không có món nào chỉ để trang trí.",
+      items: ["Bánh Audora", "Trà Heirloom", "Cà phê Mallorie", "Socola Jinkeli", "Mứt dừa Maishe", "Táo đỏ", "Hoa quả sấy", "Hạt điều"]
+    },
+    {
+      code: "TH-15", name: "Hộp Xanh Ngọc", price: 680000, folder: "xanh ngoc",
+      images: [Z(1797852889820,"891242efbe3ccd5a0241fe935ffc5bf6"), Z(1797852889915,"6b4f7cd1b2c3fb9e52d508edea6b9561"), Z(1797852889987,"f43a181b1d45ce53cb95b70c3365e623"), Z(1797852890067,"34cbf1853469519d23a0b438a0173dd1")],
+      desc: "Hộp màu xanh ngọc bích.",
+      items: ["Cà phê Classic", "Bánh quy hạt điều Cashella", "Bánh dứa nhập khẩu Thái Lan", "Trà L'amour", "Hũ điều rang muối Cashew"]
+    },
+    {
+      code: "TH-16", name: "Kệ 2 Tầng Chữ Nhật", price: 730000, folder: "2 ke chu nhat",
+      images: [Z(1797852700876,"74df9032eb9f857ac3a0bd05eeba9571"), Z(1797852700948,"e4230c81d98d5e5d8a58730ab476ab8b"), Z(1797852701016,"a9a4fce98e7e304084ec075f8d3fe0fe"), Z(1797852701072,"5a5bfbad93b390165a6245922afa838e")],
+      noAlcohol: true,
+      desc: "Kệ 2 tầng, không có rượu bia, toàn hạt và bánh kẹo.",
+      items: ["Nougat hoa quả MelRose", "Hũ táo đỏ Tân Cương", "Hũ điều rang muối", "Mứt gừng mật ong", "Kẹo hũ tài lộc hộp thiếc", "Trà sen túi lọc", "Hũ điều tẩm vị Healthy Nuts"]
+    },
+    {
+      code: "TH-17", name: "Set Quai Xách Đỏ", price: 800000, folder: "quai xach do",
+      images: [Z(1797852980260,"1a2e7a89b98f6c12eaa2c80955ad3ec5"), Z(1797852980403,"ab6482e694344471f29ee4ad253e413f"), Z(1797852980540,"c4bcfdfabc7e5acef704cf6137fb8a2d"), Z(1797852980667,"ad6dcd0a03a25c9376f87fafb273dcfd")],
+      desc: "",
+      items: ["Hũ hạt điều rang muối", "Hũ táo đỏ Tân Cương", "Hũ xoài sấy dẻo muối ớt", "Cà phê Classic", "Socola Rocher nhập khẩu Đức", "Bánh quy bơ Maishe", "Kẹo hoa quả mix vị Savora"]
+    }
+  ];
+
+  const TIERS = [
+    { id: "tiet-kiem", name: "Phân khúc Tiết kiệm", range: "Dưới 400.000đ", test: p => p.price < 400000 },
+    { id: "tieu-chuan", name: "Phân khúc Tiêu chuẩn", range: "Từ 400.000đ đến dưới 600.000đ", test: p => p.price >= 400000 && p.price < 600000 },
+    { id: "cao-cap", name: "Phân khúc Cao cấp", range: "Từ 600.000đ", test: p => p.price >= 600000 }
+  ];
+
+  const fmt = n => n.toLocaleString("vi-VN") + "đ";
+  const src = (p, file) => encodeURIComponent(p.folder) + "/" + encodeURIComponent(file);
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const anchor = p => "sp-" + p.code.toLowerCase().replace(/[^a-z0-9]/g, "");
+
+  PRODUCTS.sort((a, b) => a.price - b.price);
+
+  const prices = PRODUCTS.map(p => p.price);
+  document.getElementById("m-count").textContent = PRODUCTS.length;
+  document.getElementById("m-range").textContent = Math.min(...prices) / 1000 + "k – " + Math.max(...prices) / 1000 + "k";
+
+  // Bảng tóm tắt
+  let no = 0;
+  document.getElementById("summary-body").innerHTML = TIERS.map(t => {
+    const rows = PRODUCTS.filter(t.test).map(p => `
+      <tr>
+        <td class="c-no">${++no}</td>
+        <td class="c-code"><a href="#${anchor(p)}">${esc(p.code)}</a></td>
+        <td><a href="#${anchor(p)}">${esc(p.name)}</a></td>
+        <td class="c-price">${fmt(p.price)}</td>
+      </tr>`).join("");
+    return `<tr class="tier-row"><td colspan="4">${t.name} · ${t.range}</td></tr>${rows}`;
+  }).join("");
+
+  // Thẻ sản phẩm theo phân khúc
+  document.getElementById("tiers").innerHTML = TIERS.map(t => {
+    const cards = PRODUCTS.filter(t.test).map(p => {
+      const idx = PRODUCTS.indexOf(p);
+      const tags = [`<span class="tag">${t.name.replace("Phân khúc ", "")}</span>`];
+      if (p.noAlcohol) tags.push(`<span class="tag no-alcohol">Không rượu</span>`);
+      if (p.alcohol) tags.push(`<span class="tag alcohol">Có rượu</span>`);
+      const thumbs = p.images.length > 1
+        ? `<div class="thumbs">${p.images.map((f, i) =>
+            `<img loading="lazy" src="${src(p, f)}" alt="${esc(p.name)} ${i + 1}" data-p="${idx}" data-i="${i}" class="${i === 0 ? "active" : ""}">`).join("")}</div>`
+        : "";
+      return `
+        <article class="card" id="${anchor(p)}">
+          <div class="media" data-p="${idx}">
+            <img class="main" loading="lazy" src="${src(p, p.images[0])}" alt="${esc(p.name)}">
+            <span class="badge-code">${esc(p.code)}</span>
+            ${p.images.length > 1 ? `<span class="badge-count">${p.images.length} ảnh</span>` : ""}
+          </div>
+          ${thumbs}
+          <div class="body">
+            <div class="tags">${tags.join("")}</div>
+            <h3>${esc(p.name)}</h3>
+            ${p.desc ? `<p class="desc">${esc(p.desc)}</p>` : ""}
+            <div class="items-title">Thành phần (${p.items.length} món)</div>
+            <ul class="items">${p.items.map(i => `<li>${esc(i)}</li>`).join("")}</ul>
+            <div class="price-row"><span class="lbl">Đơn giá</span><span class="price">${fmt(p.price)}</span></div>
+          </div>
+        </article>`;
+    }).join("");
+    return `
+      <section class="tier" id="${t.id}">
+        <div class="section-head">
+          <div><div class="eyebrow">${t.range}</div><h2>${t.name}</h2></div>
+          <div class="range">${PRODUCTS.filter(t.test).length} mẫu</div>
+        </div>
+        <div class="grid">${cards}</div>
+      </section>`;
+  }).join("");
+
+  // Đổi ảnh bằng thumbnail
+  const current = PRODUCTS.map(() => 0);
+  document.querySelectorAll(".thumbs img").forEach(th => {
+    th.addEventListener("click", () => {
+      const pi = +th.dataset.p, ii = +th.dataset.i;
+      current[pi] = ii;
+      const card = th.closest(".card");
+      card.querySelector("img.main").src = th.src;
+      card.querySelectorAll(".thumbs img").forEach(x => x.classList.toggle("active", x === th));
+    });
+  });
+
+  // Lightbox
+  const lb = document.getElementById("lightbox");
+  const lbImg = document.getElementById("lb-img");
+  const lbCap = document.getElementById("lb-cap");
+  let lbP = 0, lbI = 0;
+  const showLb = () => {
+    const p = PRODUCTS[lbP];
+    lbImg.src = src(p, p.images[lbI]);
+    lbCap.textContent = `${p.code} · ${p.name} · ${fmt(p.price)}` + (p.images.length > 1 ? ` (${lbI + 1}/${p.images.length})` : "");
+    const multi = p.images.length > 1;
+    lb.querySelector(".lb-prev").style.display = multi ? "" : "none";
+    lb.querySelector(".lb-next").style.display = multi ? "" : "none";
+  };
+  const openLb = (pi) => { lbP = pi; lbI = current[pi]; showLb(); lb.classList.add("open"); lb.setAttribute("aria-hidden", "false"); };
+  const closeLb = () => { lb.classList.remove("open"); lb.setAttribute("aria-hidden", "true"); };
+  const step = d => { const n = PRODUCTS[lbP].images.length; lbI = (lbI + d + n) % n; showLb(); };
+
+  document.querySelectorAll(".media").forEach(m => m.addEventListener("click", () => openLb(+m.dataset.p)));
+  lb.addEventListener("click", e => {
+    const act = e.target.dataset.act;
+    if (act === "close" || e.target === lb) closeLb();
+    else if (act === "prev") step(-1);
+    else if (act === "next") step(1);
+  });
+  document.addEventListener("keydown", e => {
+    if (!lb.classList.contains("open")) return;
+    if (e.key === "Escape") closeLb();
+    if (e.key === "ArrowLeft") step(-1);
+    if (e.key === "ArrowRight") step(1);
+  });
+</script>
+</body>
+</html>
