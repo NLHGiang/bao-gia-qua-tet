@@ -97,6 +97,36 @@
   .eyebrow { font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-bottom: 4px; }
 
   /* Bảng tóm tắt */
+  .summary-filter {
+    display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  .summary-filter label {
+    font-size: 13px; font-weight: 700; color: var(--muted);
+    text-transform: uppercase; letter-spacing: .06em;
+  }
+  .summary-filter select {
+    font: 600 14px/1.3 'Nunito', sans-serif;
+    color: var(--ink);
+    background: var(--paper);
+    border: 1.5px solid var(--line);
+    border-radius: 10px;
+    padding: 9px 36px 9px 14px;
+    cursor: pointer;
+    min-width: 260px;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%238c1518' d='M1.4 0L6 4.6 10.6 0 12 1.4l-6 6-6-6z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    box-shadow: 0 2px 8px rgba(110,15,18,.05);
+    transition: border-color .15s ease, box-shadow .15s ease;
+  }
+  .summary-filter select:hover, .summary-filter select:focus {
+    border-color: var(--red);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(140,21,24,.1);
+  }
+  .summary-count { font-size: 13px; color: var(--muted); margin-left: auto; }
   .summary {
     background: var(--paper);
     border: 1px solid var(--line);
@@ -283,7 +313,7 @@
     .grid { grid-template-columns: repeat(3, 1fr); gap: 12px; }
     .card { break-inside: avoid; page-break-inside: avoid; box-shadow: none; }
     .card:hover { transform: none; }
-    .thumbs, .badge-count, .lightbox, .tabbar { display: none !important; }
+    .thumbs, .badge-count, .lightbox, .tabbar, .summary-filter { display: none !important; }
     .card h3 { font-size: 16px; }
     .items { font-size: 12px; }
     .price { font-size: 20px; }
@@ -318,6 +348,11 @@
         <h2>Bảng giá tóm tắt</h2>
       </div>
       <div class="range">Bấm vào tên sản phẩm để xem ảnh và thành phần</div>
+    </div>
+    <div class="summary-filter">
+      <label for="summary-tier">Phân khúc</label>
+      <select id="summary-tier"></select>
+      <span class="summary-count" id="summary-count"></span>
     </div>
     <div class="summary">
       <table>
@@ -606,17 +641,30 @@
       b.setAttribute("aria-selected", on);
     });
 
-    let no = 0;
-    document.getElementById("summary-body").innerHTML = s.tiers.map(t => {
-      const rows = ACTIVE.filter(t.test).map(p => `
-        <tr>
-          <td class="c-no">${++no}</td>
-          <td class="c-code"><a href="#${anchor(p)}">${esc(p.code)}</a></td>
-          <td><a href="#${anchor(p)}">${esc(p.name)}</a></td>
-          <td class="c-price">${fmt(p.price)}</td>
-        </tr>`).join("");
-      return rows ? `<tr class="tier-row"><td colspan="4">${esc(t.name)} · ${t.range}</td></tr>${rows}` : "";
-    }).join("");
+    const nonEmptyTiers = s.tiers.filter(t => ACTIVE.some(t.test));
+    const sel = document.getElementById("summary-tier");
+    sel.innerHTML = nonEmptyTiers.map(t => {
+      const cnt = ACTIVE.filter(t.test).length;
+      return `<option value="${t.id}">${esc(t.name)} · ${t.range} (${cnt} mẫu)</option>`;
+    }).join("") + `<option value="all">Tất cả phân khúc (${ACTIVE.length} mẫu)</option>`;
+
+    const renderSummary = (tid) => {
+      const listTiers = tid === "all" ? nonEmptyTiers : nonEmptyTiers.filter(t => t.id === tid);
+      let no = 0;
+      document.getElementById("summary-body").innerHTML = listTiers.map(t => {
+        const rows = ACTIVE.filter(t.test).map(p => `
+          <tr>
+            <td class="c-no">${++no}</td>
+            <td class="c-code"><a href="#${anchor(p)}">${esc(p.code)}</a></td>
+            <td><a href="#${anchor(p)}">${esc(p.name)}</a></td>
+            <td class="c-price">${fmt(p.price)}</td>
+          </tr>`).join("");
+        return rows ? `<tr class="tier-row"><td colspan="4">${esc(t.name)} · ${t.range}</td></tr>${rows}` : "";
+      }).join("");
+      document.getElementById("summary-count").textContent = `Hiển thị ${no} / ${ACTIVE.length} mẫu`;
+    };
+    sel.onchange = () => renderSummary(sel.value);
+    renderSummary(sel.value);
 
     document.getElementById("tiers").innerHTML = s.tiers.map(t => {
       const list = ACTIVE.filter(t.test);
