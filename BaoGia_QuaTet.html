@@ -352,6 +352,8 @@
     <div class="summary-filter">
       <label for="summary-tier">Phân khúc</label>
       <select id="summary-tier"></select>
+      <label for="filter-alcohol">Rượu</label>
+      <select id="filter-alcohol"></select>
       <span class="summary-count" id="summary-count"></span>
     </div>
     <div class="summary">
@@ -641,18 +643,36 @@
       b.setAttribute("aria-selected", on);
     });
 
+    const hasAlcohol = p => !!p.alcohol;
+    const matchAlc = (p, mode) => mode === "all" || (mode === "yes" ? hasAlcohol(p) : !hasAlcohol(p));
     const nonEmptyTiers = s.tiers.filter(t => ACTIVE.some(t.test));
     const sel = document.getElementById("summary-tier");
-    sel.innerHTML = nonEmptyTiers.map(t => {
-      const cnt = ACTIVE.filter(t.test).length;
-      return `<option value="${t.id}">${esc(t.name)} · ${t.range} (${cnt} mẫu)</option>`;
-    }).join("") + `<option value="all">Tất cả phân khúc (${ACTIVE.length} mẫu)</option>`;
+    const alcSel = document.getElementById("filter-alcohol");
+    const cntYes = ACTIVE.filter(hasAlcohol).length;
+    const cntNo = ACTIVE.length - cntYes;
+    alcSel.innerHTML =
+      `<option value="all">Tất cả (${ACTIVE.length} mẫu)</option>` +
+      `<option value="yes">Có rượu (${cntYes} mẫu)</option>` +
+      `<option value="no">Không rượu (${cntNo} mẫu)</option>`;
 
-    const renderSummary = (tid) => {
+    const updateTierOptions = (alcMode) => {
+      const prev = sel.value;
+      const pool = ACTIVE.filter(p => matchAlc(p, alcMode));
+      sel.innerHTML = nonEmptyTiers.map(t => {
+        const cnt = pool.filter(t.test).length;
+        return `<option value="${t.id}">${esc(t.name)} · ${t.range} (${cnt} mẫu)</option>`;
+      }).join("") + `<option value="all">Tất cả phân khúc (${pool.length} mẫu)</option>`;
+      if (prev && [...sel.options].some(o => o.value === prev)) sel.value = prev;
+    };
+
+    const renderSummary = () => {
+      const tid = sel.value;
+      const alcMode = alcSel.value;
+      const pool = ACTIVE.filter(p => matchAlc(p, alcMode));
       const listTiers = tid === "all" ? nonEmptyTiers : nonEmptyTiers.filter(t => t.id === tid);
       let no = 0;
-      document.getElementById("summary-body").innerHTML = listTiers.map(t => {
-        const rows = ACTIVE.filter(t.test).map(p => `
+      const html = listTiers.map(t => {
+        const rows = pool.filter(t.test).map(p => `
           <tr>
             <td class="c-no">${++no}</td>
             <td class="c-code"><a href="#${anchor(p)}">${esc(p.code)}</a></td>
@@ -661,39 +681,49 @@
           </tr>`).join("");
         return rows ? `<tr class="tier-row"><td colspan="4">${esc(t.name)} · ${t.range}</td></tr>${rows}` : "";
       }).join("");
-      document.getElementById("summary-count").textContent = `Hiển thị ${no} / ${ACTIVE.length} mẫu`;
+      document.getElementById("summary-body").innerHTML = html ||
+        `<tr><td colspan="4" style="text-align:center;color:var(--muted);padding:20px">Không có mẫu phù hợp với bộ lọc hiện tại.</td></tr>`;
+      document.getElementById("summary-count").textContent = `Hiển thị ${no} / ${pool.length} mẫu`;
     };
-    sel.onchange = () => renderSummary(sel.value);
-    renderSummary(sel.value);
 
-    document.getElementById("tiers").innerHTML = s.tiers.map(t => {
-      const list = ACTIVE.filter(t.test);
-      if (!list.length) return "";
-      return `
-        <section class="tier" id="${t.id}">
-          <div class="section-head">
-            <div><div class="eyebrow">${t.range}</div><h2>${esc(t.name)}</h2></div>
-            <div class="range">${list.length} mẫu</div>
-          </div>
-          <div class="grid">${list.map(p => renderCard(p, ACTIVE.indexOf(p), t)).join("")}</div>
-        </section>`;
-    }).join("");
+    const renderCards = () => {
+      const alcMode = alcSel.value;
+      const pool = ACTIVE.filter(p => matchAlc(p, alcMode));
+      document.getElementById("tiers").innerHTML = s.tiers.map(t => {
+        const list = pool.filter(t.test);
+        if (!list.length) return "";
+        return `
+          <section class="tier" id="${t.id}">
+            <div class="section-head">
+              <div><div class="eyebrow">${t.range}</div><h2>${esc(t.name)}</h2></div>
+              <div class="range">${list.length} mẫu</div>
+            </div>
+            <div class="grid">${list.map(p => renderCard(p, ACTIVE.indexOf(p), t)).join("")}</div>
+          </section>`;
+      }).join("") || `<p style="text-align:center;color:var(--muted);padding:40px 0">Không có sản phẩm phù hợp với bộ lọc hiện tại.</p>`;
+
+      document.querySelectorAll(".thumbs img").forEach(th => {
+        th.addEventListener("click", () => {
+          current[+th.dataset.p] = +th.dataset.i;
+          const card = th.closest(".card");
+          card.querySelector("img.main").src = th.src;
+          card.querySelectorAll(".thumbs img").forEach(x => x.classList.toggle("active", x === th));
+        });
+      });
+      document.querySelectorAll(".media").forEach(m => m.addEventListener("click", () => openLb(+m.dataset.p)));
+    };
+
+    sel.onchange = renderSummary;
+    alcSel.onchange = () => { updateTierOptions(alcSel.value); renderSummary(); renderCards(); };
+    updateTierOptions("all");
+    renderSummary();
+    renderCards();
 
     const c = s.contact;
     document.getElementById("f-contact").innerHTML = `<h4>${esc(c.name)}</h4>` + c.rows.map(([k, v]) =>
       `<div><span>${esc(k)}:</span> ${v ? esc(v) : '<i class="blank"></i>'}</div>`).join("");
     document.getElementById("f-notes").innerHTML = s.notes.map(n => `<li>${esc(n)}</li>`).join("");
     document.getElementById("f-copy").textContent = `Báo giá quà Tết 2027 – ${s.brand}`;
-
-    document.querySelectorAll(".thumbs img").forEach(th => {
-      th.addEventListener("click", () => {
-        current[+th.dataset.p] = +th.dataset.i;
-        const card = th.closest(".card");
-        card.querySelector("img.main").src = th.src;
-        card.querySelectorAll(".thumbs img").forEach(x => x.classList.toggle("active", x === th));
-      });
-    });
-    document.querySelectorAll(".media").forEach(m => m.addEventListener("click", () => openLb(+m.dataset.p)));
   };
 
   document.getElementById("tabs").innerHTML = SOURCES.map(s =>
